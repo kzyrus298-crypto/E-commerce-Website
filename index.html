@@ -3,12 +3,12 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="refresh" content="1000">
 
-        <link rel="icon" type="image/png" href="Images/banana_favicon_96_vertical.png">
+        <link rel="icon" type="image/png" href="static/Images/banana_favicon_96_vertical.png">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="static/style.css">
+        <link rel="stylesheet" href="static/extras.css">
         <title>Banana | Premium Unlocked Phones</title>
     </head>
    
@@ -33,7 +33,7 @@
                     <rt>バナナ</rt> 
                 </ruby>
             </div>
-            <div class="navlinks">
+            <div class="navlinks" id="navLinks">
                 <a href="#products">Phones</a>
                 <a href="javascript:void(0)" id="orderNowNav">Order Now</a>
                 <a href="#compare">Compare</a>
@@ -41,10 +41,15 @@
                 <a href="#faq">FAQ</a>
                 
                 <button type="button" class="btn-pdf-link" id="openPdfBtn">📄 Warranty PDF</button>
-                <button type="button" class="btn-music-toggle" id="musicToggleBtn" title="Toggle Background Music">🎵 Music: Play</button>
-                <a href="#bottom" class="anchor-link">Go to Bottom ↓</a>
+                <button type="button" class="btn-music-toggle" id="musicToggleBtn" title="Toggle Background Music" aria-pressed="false">🔇 Music: Off</button>
             </div>
             <div class="nav-actions">
+                <div class="user-pill" id="navUserPill" style="display:none;">
+                    <span class="user-dot"></span>
+                    <span class="user-email" id="navUserEmail"></span>
+                    <a href="/logout" class="logout-link" title="Sign out">Logout</a>
+                </div>
+                <button class="hamburger-btn" id="mobileMenuBtn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
                 <button class="cart-pill" id="cartBtn" type="button" title="View Cart">
                     <span class="cart-icon">🛍️</span>
                     <span class="cart-count" id="cartCount">0</span>
@@ -54,7 +59,7 @@
 
         <div class="hero-video">
             <video autoplay muted loop playsinline>
-                <source src="Videos/vid.mp4" type="video/mp4">
+                <source src="static/Videos/vid.mp4" type="video/mp4">
             </video>
             <div class="video-overlay"></div>
         </div>
@@ -80,8 +85,8 @@
                 </div>
 
                 <div class="phones">
-                    <img src="Images/front.png" class="phone phone-1" alt="iPhone Front View" usemap="#phonemap">
-                    <img src="Images/backnga.png" class="phone phone-2" alt="iPhone Back View">
+                    <img src="static/Images/front.png" class="phone phone-1" alt="iPhone Front View" usemap="#phonemap">
+                    <img src="static/Images/backnga.png" class="phone phone-2" alt="iPhone Back View">
 
                     <map name="phonemap">
                         <area shape="rect" coords="0,0,140,260" href="#products" alt="Shop iPhone Front View" title="Click to view iPhone 16">
@@ -90,7 +95,12 @@
             </div>
         </div>
 
-        <hr class="section-divider">
+        <section class="stats-strip reveal">
+            <div class="stat"><strong data-count="500" data-suffix="+">0</strong><span>Happy Buyers</span></div>
+            <div class="stat"><strong data-count="30" data-suffix="-pt">0</strong><span>Quality Audit</span></div>
+            <div class="stat"><strong data-count="100" data-suffix="%">0</strong><span>Battery Peak</span></div>
+            <div class="stat"><strong data-count="7" data-suffix=" days">0</strong><span>Free Returns</span></div>
+        </section>
 
         <section class="products" id="products">
             <div class="bg-watermark" aria-hidden="true">AUTHENTIC</div>
@@ -99,6 +109,21 @@
                 <span class="section-badge">Verified Inventory</span>
                 <h2>Featured Phones</h2>
                 <p>Selected flagship devices in pristine condition with 100% battery health.</p>
+            </div>
+
+            <div class="product-toolbar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="productSearch" placeholder="Search iPhone 16, AirPods, Retro..." autocomplete="off" aria-label="Search products">
+                    <button type="button" id="clearSearch" aria-label="Clear search">&times;</button>
+                </div>
+                <div class="filter-buttons" id="filterButtons">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="iphone16">iPhone 16</button>
+                    <button type="button" class="filter-btn" data-filter="iphone15">iPhone 15</button>
+                    <button type="button" class="filter-btn" data-filter="retro">Retro Classic</button>
+                    <button type="button" class="filter-btn" data-filter="airpodsmax">AirPods Max</button>
+                </div>
             </div>
 
             <div class="products-showcase-wrapper">
@@ -121,20 +146,23 @@
 
                 <div class="product-grid">
                     <!-- iPhone 16 Card with Buy Now button -->
-                    <div class="product-card" data-product-id="iphone16">
+                    <div class="product-card reveal" data-product-id="iphone16" data-name="iPhone 16" data-price="13999" data-model="13999" data-stock-key="iphone16">
                         <span class="card-badge">Save ₱1,000</span>
                         <div class="img-wrap">
-                            <img src="Images/bluenga.png" alt="iPhone 16" class="product-img" data-product="iphone16">
+                            <img src="static/Images/bluenga.png" alt="iPhone 16" class="product-img" data-product="iphone16">
                         </div>
                         
                         <h3>iPhone 16</h3>
+                        <div class="rating-row"><span class="stars">★★★★★</span><small>4.9 · 128 reviews</small></div>
+                        <div class="spec-chips"><span>A18 Chip</span><span>128GB</span><span>48MP</span><span>USB-C</span></div>
+                        
                         <div class="stock-indicator">📦 Available Stock: <strong id="stock-16">5</strong> units</div>
                         <p class="color-indicator">Color: <strong class="color-name">Blue</strong></p>
 
                         <div class="color-swatches" data-product="iphone16">
-                            <span class="swatch" style="background: #1c1c1e" data-img="Images/blacknga.png" data-color="Black" title="Black"></span>
-                            <span class="swatch selected" style="background: #3b5998" data-img="Images/bluenga.png" data-color="Blue" title="Blue"></span>
-                            <span class="swatch" style="background: #d32f2f" data-img="Images/rednga.png" data-color="Red" title="Red"></span>
+                            <span class="swatch" style="background: #1c1c1e" data-img="static/Images/blacknga.png" data-color="Black" title="Black"></span>
+                            <span class="swatch selected" style="background: #3b5998" data-img="static/Images/bluenga.png" data-color="Blue" title="Blue"></span>
+                            <span class="swatch" style="background: #d32f2f" data-img="static/Images/rednga.png" data-color="Red" title="Red"></span>
                         </div>
 
                         <div class="price-container">
@@ -149,20 +177,23 @@
                     </div>
                     
                     <!-- iPhone 15 Card with Buy Now button -->
-                    <div class="product-card" data-product-id="iphone15">
+                    <div class="product-card reveal" data-product-id="iphone15" data-name="iPhone 15" data-price="12999" data-model="12999" data-stock-key="iphone15">
                         <span class="card-badge">Best Seller</span>
                         <div class="img-wrap">
-                            <img src="Images/pinknga.png" alt="iPhone 15" class="product-img" data-product="iphone15">
+                            <img src="static/Images/pinknga.png" alt="iPhone 15" class="product-img" data-product="iphone15">
                         </div>
                         
                         <h3>iPhone 15</h3>
+                        <div class="rating-row"><span class="stars">★★★★★</span><small>4.8 · 96 reviews</small></div>
+                        <div class="spec-chips"><span>A16 Chip</span><span>128GB</span><span>48MP</span><span>USB-C</span></div>
+                        
                         <div class="stock-indicator">📦 Available Stock: <strong id="stock-15">3</strong> units</div>
                         <p class="color-indicator">Color: <strong class="color-name">Pink</strong></p>
 
                         <div class="color-swatches" data-product="iphone15">
-                            <span class="swatch" style="background: #f0eee9" data-img="Images/whitenga.png" data-color="White" title="White"></span>
-                            <span class="swatch selected" style="background: #f4c2c2" data-img="Images/pinknga.png" data-color="Pink" title="Pink"></span>
-                            <span class="swatch" style="background: #e67300" data-img="Images/orangenga.png" data-color="Orange" title="Orange"></span>
+                            <span class="swatch" style="background: #f0eee9" data-img="static/Images/whitenga.png" data-color="White" title="White"></span>
+                            <span class="swatch selected" style="background: #f4c2c2" data-img="static/Images/pinknga.png" data-color="Pink" title="Pink"></span>
+                            <span class="swatch" style="background: #e67300" data-img="static/Images/orangenga.png" data-color="Orange" title="Orange"></span>
                         </div>
 
                         <div class="price-container">
@@ -175,6 +206,67 @@
                             <button class="buy-now-btn" type="button" data-product="iphone15" data-model-val="12999" data-model-name="iPhone 15">Buy Now</button>
                         </div>
                     </div>
+
+                    <!-- Retro Classic-iPhone Card with Buy Now button -->
+                    <div class="product-card reveal" data-product-id="retro" data-name="Retro Classic-iPhone" data-price="3499" data-model="3499" data-stock-key="retro">
+                        <span class="card-badge">Retro</span>
+                        <div class="img-wrap">
+                            <img src="static/Images/backnga.png" alt="Retro Classic-iPhone" class="product-img" data-product="retro">
+                        </div>
+
+                        <h3>Retro Classic-iPhone</h3>
+                        <div class="rating-row"><span class="stars">★★★★★</span><small>4.7 · 42 reviews</small></div>
+                        <div class="spec-chips"><span>A5 Chip</span><span>16GB</span><span>8MP</span><span>30-pin</span></div>
+
+                        <div class="stock-indicator">📦 Available Stock: <strong id="stock-retro">4</strong> units</div>
+                        <p class="color-indicator">Color: <strong class="color-name">Black</strong></p>
+
+                        <div class="color-swatches" data-product="retro">
+                            <span class="swatch selected" style="background: #1c1c1e" data-img="static/Images/backnga.png" data-color="Black" title="Black"></span>
+                        </div>
+
+                        <div class="price-container">
+                            <span class="old-price"><del>₱3,999</del></span>
+                            <span class="new-price"><ins>₱3,499</ins></span>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="add-cart-btn" type="button">Add to Cart</button>
+                            <button class="buy-now-btn" type="button" data-product="retro" data-model-val="3499" data-model-name="Retro Classic-iPhone">Buy Now</button>
+                        </div>
+                    </div>
+
+                    <!-- AirPods Max Card with Buy Now button -->
+                    <div class="product-card reveal" data-product-id="airpodsmax" data-name="AirPods Max" data-price="17999" data-model="17999" data-stock-key="airpodsmax">
+                        <span class="card-badge">New Arrival</span>
+                        <div class="img-wrap">
+                            <img src="static/Images/airpods_max_white.png" alt="AirPods Max" class="product-img" data-product="airpodsmax">
+                        </div>
+
+                        <h3>AirPods Max</h3>
+                        <div class="rating-row"><span class="stars">★★★★★</span><small>4.9 · 64 reviews</small></div>
+                        <div class="spec-chips"><span>H1 Chip</span><span>Noise Cancelling</span><span>20hr Battery</span><span>Spatial Audio</span></div>
+
+                        <div class="stock-indicator">📦 Available Stock: <strong id="stock-airpods">5</strong> units</div>
+                        <p class="color-indicator">Color: <strong class="color-name">White</strong></p>
+
+                        <div class="color-swatches" data-product="airpodsmax">
+                            <span class="swatch selected" style="background: #f0eee9" data-img="static/Images/airpods_max_white.png" data-color="White" title="White"></span>
+                            <span class="swatch" style="background: #7b5b43" data-img="static/Images/airpods_max_brown.png" data-color="Brown" title="Brown"></span>
+                        </div>
+
+                        <div class="price-container">
+                            <span class="old-price"><del>₱19,999</del></span>
+                            <span class="new-price"><ins>₱17,999</ins></span>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="add-cart-btn" type="button">Add to Cart</button>
+                            <button class="buy-now-btn" type="button" data-product="airpodsmax" data-model-val="17999" data-model-name="AirPods Max">Buy Now</button>
+                        </div>
+                    </div>
+
+                    <p class="no-results" id="noResults">😕 Walang nahanap na product. Subukan ang ibang salita o i-click ang "All".</p>
                 </div>
 
                 <aside class="side-accents right-accents">
@@ -289,45 +381,48 @@ STATUS       : Passed 30-Point Audit Verification
                     <button type="button" class="checkout-close-btn" id="closeCheckoutBtn" title="Close Checkout">&times;</button>
                 </div>
 
-                <div class="checkout-product-preview">
-                    <div class="preview-img-box">
-                        <img src="Images/bluenga.png" alt="Selected iPhone" id="checkoutPreviewImg">
-                    </div>
-                    <div class="preview-info">
-                        <h4 id="checkoutPreviewTitle">iPhone 16</h4>
-                        <p class="preview-color">Color: <strong id="checkoutPreviewColor">Blue</strong></p>
-                        <div class="preview-tags">
-                            <span>🔋 100% Battery Peak</span>
-                            <span>🔓 Factory Unlocked</span>
-                            <span>🛡️ 1-Yr Warranty</span>
-                        </div>
-                    </div>
-                </div>
+                <form class="order-box-modal" id="calcForm" novalidate enctype="multipart/form-data">
+                    <div class="checkout-items" id="checkoutItems"></div>
 
-                <form class="order-box-modal" id="calcForm">
+                    <div class="add-model-row">
+                        <select id="modelSelect" class="form-control">
+                            <optgroup label="iPhone 16 Series">
+                                <option value="13999">iPhone 16 Standard (₱13,999)</option>
+                                <option value="16999">iPhone 16 Pro 256GB (₱16,999)</option>
+                            </optgroup>
+                            <optgroup label="iPhone 15 Series">
+                                <option value="12999">iPhone 15 Standard (₱12,999)</option>
+                                <option value="14999">iPhone 15 Plus (₱14,999)</option>
+                            </optgroup>
+                            <optgroup label="Retro Classic">
+                                <option value="3499">Retro Classic-iPhone (₱3,499)</option>
+                            </optgroup>
+                            <optgroup label="Audio">
+                                <option value="17999">AirPods Max (₱17,999)</option>
+                            </optgroup>
+                        </select>
+                        <button type="button" class="btn-add-model" id="addModelBtn">+ Add to order</button>
+                    </div>
+
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="modelSelect">Select iPhone Model:</label>
-                            <select id="modelSelect" class="form-control">
-                                <optgroup label="iPhone 16 Series">
-                                    <option value="13999" selected>iPhone 16 Standard (₱13,999)</option>
-                                    <option value="16999">iPhone 16 Pro 256GB (₱16,999)</option>
-                                </optgroup>
-                                <optgroup label="iPhone 15 Series">
-                                    <option value="12999">iPhone 15 Standard (₱12,999)</option>
-                                    <option value="14999">iPhone 15 Plus (₱14,999)</option>
-                                </optgroup>
-                            </select>
+                            <label for="fullName">Full Name:</label>
+                            <input type="text" id="fullName" name="full_name" class="form-control" placeholder="Juan Dela Cruz" autocomplete="name">
+                            <small class="field-error" data-for="fullName"></small>
                         </div>
-
                         <div class="form-group">
-                            <label for="qtyInput">Quantity:</label>
-                            <input type="number" id="qtyInput" class="form-control" value="1" min="1" max="10">
+                            <label for="phoneInput">Mobile Number:</label>
+                            <input type="tel" id="phoneInput" name="phone" class="form-control" placeholder="09XX XXX XXXX" inputmode="numeric" autocomplete="tel">
+                            <small class="field-error" data-for="phoneInput"></small>
                         </div>
-
                         <div class="form-group">
-                            <label for="branchInput">Nearest Pick-up Branch / Delivery Area:</label>
-                            <input list="branches" id="branchInput" class="form-control" placeholder="Type or select branch..." required>
+                            <label for="emailInput">Email (optional):</label>
+                            <input type="email" id="emailInput" name="email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                            <small class="field-error" data-for="emailInput"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="branchInput">Pick-up Branch / Delivery Area:</label>
+                            <input list="branches" id="branchInput" name="branch" class="form-control" placeholder="Type or select branch...">
                             <datalist id="branches">
                                 <option value="Calamba Main Hub (Laguna)">
                                 <option value="SM Mall of Asia (Pasay)">
@@ -335,11 +430,11 @@ STATUS       : Passed 30-Point Audit Verification
                                 <option value="Cebu IT Park Hub">
                                 <option value="Brgy. Pitiwiwwiw">
                             </datalist>
+                            <small class="field-error" data-for="branchInput"></small>
                         </div>
-
-                        <div class="form-group">
+                        <div class="form-group full-row">
                             <label for="paymentMethod">Payment Method (Philippines):</label>
-                            <select id="paymentMethod" class="form-control" required>
+                            <select id="paymentMethod" name="payment_method" class="form-control">
                                 <option value="" disabled selected>-- Choose Payment Option --</option>
                                 <optgroup label="📱 E-Wallets">
                                     <option value="gcash">GCash</option>
@@ -356,6 +451,7 @@ STATUS       : Passed 30-Point Audit Verification
                                     <option value="cod">Cash on Delivery (COD - NCR & Laguna only)</option>
                                 </optgroup>
                             </select>
+                            <small class="field-error" data-for="paymentMethod"></small>
                         </div>
                     </div>
 
@@ -366,28 +462,35 @@ STATUS       : Passed 30-Point Audit Verification
                     </div>
 
                     <div id="cardFields" class="card-fields-wrapper" style="display: none;">
-                        <label class="section-sublabel">Cardholder Details:</label>
+                        <label class="section-sublabel">Cardholder Details (demo only, hindi sine-save):</label>
                         <div class="card-inputs-grid">
-                            <input type="text" class="form-control" placeholder="Card Number (16 digits)" maxlength="19">
-                            <input type="text" class="form-control" placeholder="Name on Card">
+                            <input type="text" class="form-control" placeholder="Card Number (16 digits)" maxlength="19" inputmode="numeric" autocomplete="off">
+                            <input type="text" class="form-control" placeholder="Name on Card" autocomplete="off">
                             <div class="card-sub-grid">
-                                <input type="text" class="form-control" placeholder="MM/YY" maxlength="5">
-                                <input type="text" class="form-control" placeholder="CVV" maxlength="4">
+                                <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" autocomplete="off">
+                                <input type="text" class="form-control" placeholder="CVV" maxlength="4" inputmode="numeric" autocomplete="off">
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group" id="receiptGroup">
                         <label for="paymentReceipt">Upload Proof of Payment (GCash/Maya/Bank):</label>
-                        <input type="file" id="paymentReceipt" class="form-control file-input" accept="image/*,.pdf">
-                        <small class="input-hint">Attach your payment confirmation screenshot or transfer slip.</small>
+                        <input type="file" id="paymentReceipt" name="receipt" class="form-control file-input" accept="image/*,.pdf">
+                        <small class="input-hint">PNG, JPG, WEBP o PDF, hanggang 5MB.</small>
+                        <small class="field-error" data-for="paymentReceipt"></small>
                     </div>
+
+                    <div class="voucher-row">
+                        <input type="text" id="voucherInput" class="form-control" placeholder="Voucher code (e.g. BANANA1000)" autocomplete="off">
+                        <button type="button" class="btn-apply" id="applyVoucherBtn">Apply</button>
+                    </div>
+                    <small class="voucher-msg" id="voucherMsg"></small>
 
                     <div class="checkbox-group">
                         <label class="check-item">
-                            <input type="checkbox" id="warrantyCheck">
+                            <input type="checkbox" id="warrantyCheck" name="warranty">
                             <span class="custom-check"></span>
-                            Add BananaCare+ Extended Warranty (+₱999)
+                            Add BananaCare+ Extended Warranty (+₱999 each)
                         </label>
                         <label class="check-item">
                             <input type="checkbox" id="caseCheck" checked>
@@ -395,27 +498,61 @@ STATUS       : Passed 30-Point Audit Verification
                             Free Matte Protective Case & Tempered Glass (₱0)
                         </label>
                         <label class="check-item">
-                            <input type="checkbox" id="termsCheck" required>
+                            <input type="checkbox" id="termsCheck">
                             <span class="custom-check"></span>
                             I agree to the Store Warranty & Shipping Terms
                         </label>
+                        <small class="field-error" data-for="termsCheck"></small>
                     </div>
 
                     <div class="form-group">
                         <label for="orderNotes">Special Delivery Instructions / Landmark:</label>
-                        <textarea id="orderNotes" class="form-control" rows="2" placeholder="e.g. Near Brgy Hall, call upon arrival..."></textarea>
+                        <textarea id="orderNotes" name="notes" class="form-control" rows="2" maxlength="300" placeholder="e.g. Near Brgy Hall, call upon arrival..."></textarea>
                     </div>
 
                     <div class="calc-summary">
+                        <div class="calc-lines">
+                            <div><span>Subtotal</span><b id="sumSubtotal">₱0</b></div>
+                            <div><span>BananaCare+</span><b id="sumWarranty">₱0</b></div>
+                            <div class="discount-line"><span>Voucher</span><b id="sumDiscount">-₱0</b></div>
+                        </div>
                         <div class="calc-display">
                             <span>Total Price (Auto-Computed):</span>
-                            <strong id="computedTotal">₱13,999</strong>
+                            <strong id="computedTotal">₱0</strong>
                         </div>
                         <button type="submit" class="btn-primary btn-checkout-submit" id="placeOrderBtn">Place Order Now 🚀</button>
                     </div>
                 </form>
             </div>
         </div>
+
+        <section class="box-section reveal" id="box">
+            <div class="section-header">
+                <span class="section-badge">Unboxing</span>
+                <h2>What's in the Box</h2>
+                <p>Everything you need to start using your phone on day one.</p>
+            </div>
+            <div class="box-grid">
+                <div class="box-item"><span>📱</span><h4>Your iPhone</h4><p>Audited, cleaned, and battery-tested.</p></div>
+                <div class="box-item"><span>🔌</span><h4>Braided USB-C Cable</h4><p>20W fast-charge ready.</p></div>
+                <div class="box-item"><span>🛡️</span><h4>Case + Tempered Glass</h4><p>Matte case and screen protector, free.</p></div>
+                <div class="box-item"><span>📄</span><h4>Warranty Card</h4><p>Service coverage with your unit ID.</p></div>
+            </div>
+        </section>
+
+        <section class="how-section reveal" id="how">
+            <div class="section-header">
+                <span class="section-badge">Easy Ordering</span>
+                <h2>How It Works</h2>
+                <p>From tap to doorstep in four simple moves.</p>
+            </div>
+            <ol class="how-grid">
+                <li><b>1</b><h4>Pick your phone</h4><p>Choose a model and color you like.</p></li>
+                <li><b>2</b><h4>Checkout</h4><p>Fill in your details and pick GCash, Maya, bank, card, or COD.</p></li>
+                <li><b>3</b><h4>We verify</h4><p>We confirm your payment and prepare your unit.</p></li>
+                <li><b>4</b><h4>Delivered</h4><p>Tracked shipping straight to you.</p></li>
+            </ol>
+        </section>
 
         <section class="reviews-section" id="reviews">
             <div class="section-header">
@@ -447,7 +584,7 @@ STATUS       : Passed 30-Point Audit Verification
 
                 <article class="review-card figure-card">
                     <figure>
-                        <img src="Images/bluenga.png" alt="Unboxed iPhone Set" class="review-fig-img">
+                        <img src="static/Images/bluenga.png" alt="Unboxed iPhone Set" class="review-fig-img">
                         <figcaption>Fig. 1.2 — Unboxed iPhone 16 unit with warranty card and sealed accessories.</figcaption>
                     </figure>
                 </article>
@@ -457,9 +594,9 @@ STATUS       : Passed 30-Point Audit Verification
         <section class="ad-slideshow">
             <div class="slideshow-container">
                 <div class="slides-track">
-                    <img src="Images/slide1.png" class="slide" alt="Promo 1">
-                    <img src="Images/slide2.png" class="slide" alt="Promo 2">
-                    <img src="Images/slide3.png" class="slide" alt="Promo 3">
+                    <img src="static/Images/slide1.png" class="slide" alt="Promo 1">
+                    <img src="static/Images/slide2.png" class="slide" alt="Promo 2">
+                    <img src="static/Images/slide3.png" class="slide" alt="Promo 3">
                 </div>
                 <div class="slideshow-dots" id="slideshowDots"></div>
             </div>
@@ -544,19 +681,33 @@ STATUS       : Passed 30-Point Audit Verification
             </div>
         </section>
 
-        <section class="newsletter">
-            <div class="newsletter-glow"></div>
-            <div class="newsletter-inner">
-                <span class="section-badge" style="background: rgba(244, 190, 30, 0.2); color: #f4be1e;">VIP Club</span>
-                <h2>Stay in the Loop</h2>
-                <p>Get instant alerts about newly dropped units and seasonal flash sales.</p>
-                <form class="newsletter-form" id="newsletterForm">
-                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
-                    <button type="submit">Subscribe ✦</button>
-                </form>
-                <p class="newsletter-msg" id="newsletterMsg"></p>
+        <div class="success-backdrop" id="successModal">
+            <div class="success-card">
+                <div class="success-check">✓</div>
+                <h3>Order Received!</h3>
+                <p>Salamat sa tiwala sa Banana! Your order is now being processed.</p>
+                <div class="success-code"><small>Order Code</small><strong id="successCode">BNA-0000</strong></div>
+                <div class="success-total"><small>Total</small><strong id="successTotal">₱0</strong></div>
+                <button type="button" class="btn-primary" id="successCloseBtn">Back to Shop</button>
             </div>
-        </section>
+        </div>
+
+        <div class="cart-overlay" id="cartOverlay"></div>
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+            <div class="cart-head">
+                <h3>🛍️ Your Cart <small id="cartHeadCount"></small></h3>
+                <button type="button" class="cart-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="cart-body" id="cartBody"></div>
+            <div class="cart-foot" id="cartFoot">
+                <div class="cart-total-row"><span>Subtotal</span><strong id="cartSubtotal">₱0</strong></div>
+                <small>Shipping and vouchers are applied at checkout.</small>
+                <button type="button" class="btn-primary cart-checkout-btn" id="cartCheckoutBtn">Checkout →</button>
+                <button type="button" class="cart-clear" id="cartClearBtn">Clear cart</button>
+            </div>
+        </aside>
+        <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+        <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top">↑</button>
 
         <div class="pdf-modal-backdrop" id="pdfModal">
             <div class="pdf-modal-content">
@@ -565,10 +716,10 @@ STATUS       : Passed 30-Point Audit Verification
                     <button type="button" class="pdf-close-btn" id="closePdfBtn">&times;</button>
                 </div>
                 <div class="pdf-modal-body">
-                    <iframe src="pdf/BANANA.pdf" class="pdf-frame"></iframe>
+                    <iframe src="static/pdf/BANANA.pdf" class="pdf-frame"></iframe>
                 </div>
                 <div class="pdf-modal-footer">
-                    <a href="pdf/BANANA.pdf" target="_blank" class="btn-primary" download>Download BANANA.pdf</a>
+                    <a href="static/pdf/BANANA.pdf" target="_blank" class="btn-primary" download>Download BANANA.pdf</a>
                 </div>
             </div>
         </div>
@@ -633,9 +784,9 @@ STATUS       : Passed 30-Point Audit Verification
         </footer>
 
         <audio id="bgMusic" loop>
-            <source src="MUSIC/Lifetime.mp3">
+            <source src="static/Music/lufi.mp3" type="audio/mpeg">
         </audio>
 
-        <script src="script.js"></script>
+        <script src="static/script.js"></script>
     </body>
 </html>

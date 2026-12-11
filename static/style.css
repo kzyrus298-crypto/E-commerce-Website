@@ -243,108 +243,54 @@ a, button, input, textarea, select {
     font-weight: 900;
 }
 
-.hamburger-btn {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 38px;
-    height: 38px;
+.user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     background: var(--bg-surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 8px;
-    cursor: pointer;
-    transition: all 0.25s ease;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-.hamburger-btn .bar {
-    width: 100%;
-    height: 2px;
-    background: var(--ink);
-    border-radius: 2px;
-    transition: all 0.3s ease;
+.user-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2e7d32;
+    flex-shrink: 0;
 }
 
-.hamburger-btn.active .bar:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
+.user-email {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.hamburger-btn.active .bar:nth-child(2) {
-    opacity: 0;
+.logout-link {
+    background: var(--bg-alt);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid var(--line);
+    transition: all 0.2s ease;
 }
 
-.hamburger-btn.active .bar:nth-child(3) {
-    transform: translateY(-6px) rotate(-45deg);
+.logout-link:hover {
+    background: var(--banana);
+    border-color: var(--banana);
 }
 
 @media (max-width: 920px) {
-    .hamburger-btn {
-        display: flex;
-    }
-
-    .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .navlinks {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 3px solid var(--banana);
-        padding: 16px 20px 24px 20px;
-        gap: 10px;
-        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
-        z-index: 99;
-    }
-
-    .navlinks.active {
-        display: flex;
-        animation: slideDownNav 0.25s ease-out forwards;
-    }
-
-    @keyframes slideDownNav {
-        from {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .navlinks a {
-        font-size: 15px;
-        padding: 10px 14px;
-        border-radius: 8px;
-        background: #f8fafc;
-        display: block;
-        color: var(--ink);
-        border: 1px solid #e2e8f0;
-    }
-
-    .navlinks a:hover {
-        background: #f1f5f9;
-        color: var(--banana-hover);
-    }
-
-    .navlinks .btn-pdf-link,
-    .navlinks .btn-music-toggle {
-        width: 100%;
-        text-align: center;
-        padding: 10px 14px;
-        font-size: 13.5px;
-        margin-top: 4px;
-    }
+    .navlinks { display: none; }
 }
 
 .hero-video {
@@ -1915,4 +1861,193 @@ label,
 
 *:active {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='22' transform='rotate(-25 16 16)'%3E🍌%3C/text%3E%3C/svg%3E") 4 4, auto !important;
+}
+
+/* Centers the last card on its own row when there is an odd number of products
+   (3 phones = 2 on the first row, the Retro Classic-iPhone centered below). */
+.product-grid .product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 360px;
+}
+
+/* ===========================================================
+   PRODUCTS IN A ROW (4 per row, wraps to next line)
+   Keep this near the bottom of style.css
+   =========================================================== */
+
+/* Accents go above/below the grid instead of left/right */
+.products-showcase-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    max-width: 1400px;
+    width: 100%;
+}
+
+.products-showcase-wrapper .side-accents {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+.products-showcase-wrapper .left-accents  { order: 0; }
+.products-showcase-wrapper .product-grid  { order: 1; }
+.products-showcase-wrapper .right-accents { order: 2; }
+.products-showcase-wrapper .accent-card   { flex: 0 1 240px; }
+
+/* The cards: 4 columns */
+.product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 24px;
+    width: 100%;
+    max-width: none;          /* cancels the old max-width: 800px */
+    align-items: stretch;
+}
+
+.product-grid .product-card {
+    width: 100%;
+    max-width: none;
+    padding: 30px 20px 22px;
+}
+
+/* cancels the old "center the last odd card" rule */
+.product-grid .product-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    max-width: none;
+}
+
+.product-grid .img-wrap { height: 220px; }
+.product-grid .product-card h3 { font-size: 21px; }
+.product-grid .card-actions { flex-wrap: wrap; }
+.product-grid .card-actions button { flex: 1 1 110px; }
+
+/* Smaller screens */
+@media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+    .products-showcase-wrapper .side-accents { display: none; }
+}
+@media (max-width: 900px) {
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .product-grid .img-wrap { height: 200px; }
+}
+
+/* ===========================================================
+   SEARCH + FILTER
+   =========================================================== */
+.product-toolbar {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 44px 13px 44px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--line);
+    background: var(--bg-surface);
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--ink);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.25s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--banana);
+    box-shadow: 0 0 0 3px rgba(244, 190, 30, 0.35);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+#clearSearch {
+    display: none;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--bg-alt);
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ink-light);
+}
+
+#clearSearch:hover {
+    background: var(--banana);
+    color: var(--ink);
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: var(--bg-surface);
+    color: var(--ink-light);
+    border: 1.5px solid var(--line);
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 800;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--banana);
+    color: var(--ink);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--ink);
+    color: var(--banana);
+    border-color: var(--ink);
+    box-shadow: 0 4px 14px rgba(22, 21, 19, 0.2);
+}
+
+.no-results {
+    display: none;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
 }

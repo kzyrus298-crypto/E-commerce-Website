@@ -135,10 +135,13 @@ window.handleForgot = function() {
 };
 
 if (loginForm) {
-    loginForm.addEventListener('submit', function(e) {
+    var submitBtn = document.getElementById('submitBtn');
+    var rememberMe = document.getElementById('rememberMe');
+
+    loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
 
-        var emailVal = emailInput.value;
+        var emailVal = emailInput.value.trim();
         var passVal = passInput.value;
         var checkRes = checkGmail(emailVal);
 
@@ -161,12 +164,51 @@ if (loginForm) {
             passFeedback.textContent = "";
         }
 
-        if (displayUserEmail) {
-            displayUserEmail.textContent = emailVal;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.querySelector('.btn-text').textContent = "Signing in...";
         }
 
-        if (hoorayModal) {
-            hoorayModal.classList.add('active');
+        try {
+            var res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: emailVal,
+                    password: passVal,
+                    remember: rememberMe ? rememberMe.checked : false
+                })
+            });
+            var data = await res.json();
+
+            if (!res.ok || !data.ok) {
+                var msg = (data && data.message) ? data.message : "❌ Login failed. Please try again.";
+                if (data && data.field === 'email') {
+                    emailInput.classList.add('invalid');
+                    emailFeedback.className = "feedback-msg error";
+                    emailFeedback.textContent = msg;
+                    emailInput.focus();
+                } else {
+                    passInput.classList.add('invalid');
+                    passFeedback.className = "feedback-msg error";
+                    passFeedback.textContent = msg;
+                    passInput.focus();
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('.btn-text').textContent = "Sign In 🚀";
+                }
+                return;
+            }
+
+            window.location.href = data.redirect || "/";
+        } catch (err) {
+            passFeedback.className = "feedback-msg error";
+            passFeedback.textContent = "❌ Could not connect to server. Make sure app.py is running.";
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.querySelector('.btn-text').textContent = "Sign In 🚀";
+            }
         }
     });
 }

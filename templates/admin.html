@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="20">
+    <title>Banana | Orders Dashboard</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Images/banana_favicon_96_vertical.png') }}">
+    <style>
+        :root { --banana:#f4be1e; --ink:#161513; --muted:#8c887b; --line:#eae7dd; --bg:#fcfcfb; --alt:#f6f5ee; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); padding:24px 5%; }
+        header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
+        h1 { font-size:26px; letter-spacing:-.5px; }
+        h1 span { background:var(--banana); padding:0 10px; border-radius:8px; }
+        .live { font-size:12px; color:var(--muted); }
+        .live::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:#2e7d32; margin-right:6px; animation:pulse 1.6s infinite; }
+        @keyframes pulse { 50% { opacity:.3; } }
+        a.back { color:var(--ink); font-weight:700; font-size:13px; text-decoration:none; border:1.5px solid var(--line); padding:8px 14px; border-radius:999px; }
+        .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:22px; }
+        .stat { background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:16px 18px; }
+        .stat small { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.6px; }
+        .stat strong { display:block; font-size:26px; margin-top:4px; }
+        .panel { background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:18px; margin-bottom:22px; }
+        .panel h2 { font-size:16px; margin-bottom:12px; }
+        .stock-row { display:flex; flex-wrap:wrap; gap:14px; }
+        .stock-item { display:flex; align-items:center; gap:10px; background:var(--alt); padding:10px 14px; border-radius:12px; font-weight:700; font-size:14px; }
+        .stock-item form { display:flex; gap:6px; }
+        .stock-item input { width:60px; padding:6px 8px; border:1.5px solid var(--line); border-radius:8px; font:inherit; }
+        button { font:inherit; font-weight:800; font-size:13px; background:var(--banana); border:none; padding:7px 14px; border-radius:8px; cursor:pointer; }
+        button:hover { filter:brightness(.95); }
+        .orders { display:grid; gap:14px; }
+        .order { background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:16px 18px; display:grid; grid-template-columns:1.1fr 1.4fr 1fr; gap:18px; }
+        .order h3 { font-size:16px; }
+        .order small, .order .meta { color:var(--muted); font-size:12.5px; }
+        .order p { font-size:13.5px; margin-top:3px; }
+        .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800; background:var(--alt); }
+        .s-Pending { background:#fff4cc; } .s-Paid { background:#d9f2e0; } .s-Shipped { background:#dbeafe; }
+        .s-Out-for-Delivery { background:#ffe8cc; } .s-Completed { background:#e5e7eb; } .s-Cancelled { background:#fde0e0; }
+        .s-Online { background:#d9f2e0; color:#1b5e20; } .s-Offline { background:#e5e7eb; color:#524f46; }
+        .table-wrap { overflow-x:auto; }
+        table.acc-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+        table.acc-table th, table.acc-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+        table.acc-table th { font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); }
+        ul { list-style:none; font-size:13.5px; }
+        li { padding:4px 0; border-bottom:1px dashed var(--line); display:flex; justify-content:space-between; gap:8px; }
+        .total { font-size:20px; font-weight:900; margin:6px 0; }
+        select { font:inherit; padding:7px 8px; border:1.5px solid var(--line); border-radius:8px; }
+        .actions form { display:flex; gap:6px; margin-top:8px; }
+        .empty { text-align:center; color:var(--muted); padding:40px 0; }
+        @media (max-width:820px) { .order { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍌 <span>Orders</span> Dashboard</h1>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <span class="live">Auto-refreshes every 20s</span>
+            <a class="back" href="{{ url_for('home') }}">← Back to shop</a>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat"><small>Total Orders</small><strong>{{ stats.orders }}</strong></div>
+        <div class="stat"><small>Revenue</small><strong>{{ stats.revenue|peso }}</strong></div>
+        <div class="stat"><small>Pending</small><strong>{{ stats.pending }}</strong></div>
+        <div class="stat"><small>VIP Subscribers</small><strong>{{ stats.subs }}</strong></div>
+        <div class="stat"><small>Logged In Now</small><strong>{{ stats.active_accounts }}</strong></div>
+        <div class="stat"><small>Total Accounts</small><strong>{{ stats.total_accounts }}</strong></div>
+    </section>
+
+    <section class="panel">
+        <h2>👥 Logged-in Accounts</h2>
+        {% if accounts %}
+        <div class="table-wrap">
+            <table class="acc-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in accounts %}
+                    <tr>
+                        <td><b>{{ a.email }}</b></td>
+                        <td>
+                            {% if a.is_active %}
+                            <span class="badge s-Online">● Online</span>
+                            {% else %}
+                            <span class="badge s-Offline">Logged Out</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="color:var(--muted);font-size:13.5px;">No accounts are currently logged in.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>📦 Stock</h2>
+        <div class="stock-row">
+            {% for key, label in [('iphone16','iPhone 16'), ('iphone15','iPhone 15'), ('retro','Retro Classic-iPhone'), ('airpodsmax','AirPods Max')] %}
+            <div class="stock-item">
+                <span>{{ label }}: {{ stock.get(key, 0) }} units</span>
+                <form method="post" action="{{ url_for('admin_restock') }}">
+                    <input type="hidden" name="stock_key" value="{{ key }}">
+                    <input type="number" name="amount" value="5" min="1" max="100">
+                    <button type="submit">+ Restock</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="orders">
+        {% for o in orders %}
+        <article class="order">
+            <div>
+                <h3>{{ o.code or ('#' ~ o.id) }}</h3>
+                <span class="badge s-{{ o.status|replace(' ', '-') }}">{{ o.status }}</span>
+                <p class="meta">{{ o.created_at }}</p>
+                <p><b>{{ o.customer_name }}</b></p>
+                <p>📞 {{ o.phone }}</p>
+                {% if o.email %}<p>✉️ {{ o.email }}</p>{% endif %}
+                <p>📍 {{ o.branch }}</p>
+                {% if o.notes %}<p class="meta">“{{ o.notes }}”</p>{% endif %}
+            </div>
+            <div>
+                <ul>
+                    {% for it in by_order.get(o.id, []) %}
+                    <li><span>{{ it.qty }}× {{ it.model_name }}{% if it.color %} ({{ it.color }}){% endif %}</span><b>{{ (it.unit_price * it.qty)|peso }}</b></li>
+                    {% endfor %}
+                    {% if o.warranty_fee %}<li><span>BananaCare+</span><b>{{ o.warranty_fee|peso }}</b></li>{% endif %}
+                    {% if o.discount %}<li><span>Voucher {{ o.voucher }}</span><b>-{{ o.discount|peso }}</b></li>{% endif %}
+                </ul>
+            </div>
+            <div class="actions">
+                <div class="total">{{ o.total|peso }}</div>
+                <p class="meta">Pay via <b>{{ o.payment_method|upper }}</b></p>
+                {% if o.receipt_file %}<p><a href="{{ url_for('serve_upload', filename=o.receipt_file) }}" target="_blank">View proof of payment</a></p>{% endif %}
+                <form method="post" action="{{ url_for('admin_status', order_id=o.id) }}">
+                    <select name="status">
+                        {% for s in statuses %}<option value="{{ s }}" {% if s == o.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </div>
+        </article>
+        {% else %}
+        <div class="empty">No orders yet. Place one from the shop (or your phone) and it shows up here. 🍌</div>
+        {% endfor %}
+    </section>
+</body>
+</html>

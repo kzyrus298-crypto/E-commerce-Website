@@ -1,21 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-main: #0e0e0d;
-    --bg-surface: #181715;
-    --bg-field: #22201c;
-    --ink: #ffffff;
-    --ink-light: #b5b0a3;
-    --ink-muted: #736f64;
-    --line: rgba(255, 255, 255, 0.08);
+    --bg-main: #fcfcfb;
+    --bg-surface: #ffffff;
+    --bg-field: #f6f5ee;
+    --ink: #161513;
+    --ink-light: #524f46;
+    --ink-muted: #8c887b;
+    --line: #eae7dd;
     --banana: #f4be1e;
-    --banana-hover: #ffcf3e;
+    --banana-hover: #e0ab12;
     --banana-glow: rgba(244, 190, 30, 0.28);
     --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 24px;
-    --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.7);
+    --shadow-card: 0 20px 50px rgba(22, 21, 19, 0.08);
 }
 
 * {
@@ -82,7 +82,7 @@ body {
     display: inline-block;
     font-size: 32px;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--ink);
     letter-spacing: -0.8px;
     text-decoration: none;
     margin-bottom: 8px;
@@ -103,17 +103,17 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: var(--banana);
-    background: rgba(244, 190, 30, 0.1);
-    border: 1px solid rgba(244, 190, 30, 0.3);
+    color: #b58300;
+    background: rgba(244, 190, 30, 0.14);
+    border: 1px solid rgba(244, 190, 30, 0.4);
     padding: 4px 14px;
     border-radius: 999px;
 }
 
 .luxury-card {
-    background: rgba(24, 23, 21, 0.85);
+    background: var(--bg-surface);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     padding: 38px 32px;
     box-shadow: var(--shadow-card);
@@ -143,7 +143,7 @@ body {
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -0.5px;
-    color: #ffffff;
+    color: var(--ink);
     margin-bottom: 6px;
 }
 
@@ -262,7 +262,7 @@ body {
     border: 1.5px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 13px 44px 13px 42px;
-    color: #ffffff;
+    color: var(--ink);
     font-family: var(--font);
     font-size: 14px;
     transition: all 0.25s ease;
@@ -272,7 +272,7 @@ body {
     outline: none;
     border-color: var(--banana);
     box-shadow: 0 0 0 3px rgba(244, 190, 30, 0.22);
-    background: #2b2823;
+    background: #ffffff;
 }
 
 .form-input.invalid {
@@ -325,7 +325,7 @@ body {
 .strength-bar-bg {
     width: 100%;
     height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--line);
     border-radius: 999px;
     overflow: hidden;
 }
@@ -349,8 +349,8 @@ body {
     padding-left: 2px;
 }
 
-.feedback-msg.error { color: #ff6b6b; }
-.feedback-msg.success { color: #4cd964; }
+.feedback-msg.error { color: #d93025; }
+.feedback-msg.success { color: #1e8e3e; }
 
 .checkbox-row {
     margin-bottom: 22px;
